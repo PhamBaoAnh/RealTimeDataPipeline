@@ -1,0 +1,13 @@
+docker compose build superset --no-cache
+docker exec -it sql-client /bin/bash
+/opt/flink/bin/sql-client.sh -f /opt/flink/clickstream-filtering.sql
+
+
+SELECT * FROM iceberg.db.listen_events_sink
+WHERE artist IS NOT NULL AND song IS NOT NULL;
+LIMIT 10;
+
+docker-compose exec trino trino
+USE iceberg.db;
+
+trino://trino@trino:8080/iceberg/db
